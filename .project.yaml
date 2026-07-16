@@ -1,13 +1,14 @@
 name: ikno
 description: Workday reconstruction CLI — contributed, not owned by Bryan
-status: shared
-phase: building
+status: paused
+phase: paused
 audience: personal
 domain:
 - go
 - cli
 - pkm
 last_active: '2026-04-21'
+uses_in_anger: 0
 milestone: ''
 what_works:
 - recap command (today, thisweek, custom range)
@@ -16,7 +17,32 @@ what_works:
 - Author aliases and timezone config
 - Nix flake packaging
 what_fails: []
-exploring:
-- Token usage optimization for AI generation
-blockers: []
-relations: []
+exploring: []
+blockers:
+- Superseded by smriti (Bryan's own workday CLI, wired into gc recap)
+relations:
+- name: smriti
+  type: feeds-into
+ai_readiness:
+  status: done
+  updated: '2026-07-16'
+  agents_md: true
+  state_surface: exists
+  cli_state: exists
+  mcp: na
+  housekeeping:
+  - updated CLAUDE.md (anker → ikno terminology)
+  - verified tests pass (16 test files, all green)
+  - verified .gitignore coverage (includes build artifacts, nix, demo)
+notes: |
+  Paused 2026-06-26. Superseded by smriti for Bryan's personal use.
+  Evaluated for portable ideas — see Notes/commission--ikno.md.
+  Key patterns worth porting to smriti: AllowedSources() per style,
+  DefaultTimespec() per style, multilingual timerange locale system,
+  ikno note retroactive entry concept, per-repo config file, DiscoverSources recursive scanner.
+
+  AI-readiness pass 2026-07-16:
+  - AGENTS.md written; documents CLI surface, state storage (~/.config/ikno/),
+    testing, and design constraints (extensible source model, no runtime API).
+  - Pure CLI tool with file-based state (YAML); no server/API surface to add.
+  - No MCP surface needed; project paused and superseded by smriti.

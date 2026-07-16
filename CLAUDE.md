@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**anker** is a Go CLI tool for reconstructing your workday after the fact. No time tracking, no background agents -- just explicit, local, text-first summaries built from data sources you already have.
+**ikno** is a Go CLI tool for reconstructing your workday after the fact. No time tracking, no background agents -- just explicit, local, text-first summaries built from data sources you already have.
 
 ## Design principles
 
@@ -19,8 +19,8 @@ Enter the dev shell (provides go, gopls, golangci-lint):
 - `nix develop` or use direnv (`.envrc` with `use flake`)
 
 Build and run:
-- `nix build` -- reproducible build to `./result/bin/anker`
-- `go build -o bin/anker .` -- quick build during development
+- `nix build` -- reproducible build to `./result/bin/ikno`
+- `go build -o bin/ikno .` -- quick build during development
 - `go run . recap thisweek` -- quick run without building
 
 Testing and checks:
@@ -77,9 +77,9 @@ The flake provides: package build via `buildGoModule`, checks (tests, lint, buil
 Documented in `docs/decisions/` as numbered ADRs. Read these before making architectural changes.
 
 Most relevant decisions:
-- Sources require explicit registration (`anker source add git .`), no auto-discovery (ADR 0001)
+- Sources require explicit registration (`ikno source add git .`), no auto-discovery (ADR 0001)
 - Source type is a positional argument, not a flag or auto-detected (ADR 0002)
-- Future community extensions via executable plugins `anker-source-<type>` with JSON protocol (ADR 0003)
+- Future community extensions via executable plugins `ikno-source-<type>` with JSON protocol (ADR 0003)
 - Git-style aliases planned for user-defined shortcuts (ADR 0004)
 - Report templating via Lua planned but not yet implemented; current output formats (simple/detailed/json/markdown) are hardcoded in Go (ADR 0009)
 - Nix flake build system, replacing earlier Just + Dagger setup (ADR 0013, supersedes ADR 0012)
